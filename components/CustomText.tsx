@@ -17,10 +17,11 @@ const CustomText = ({variant, dark, children}:CustomTextProps) => {
 function styleSelector(variant:any,dark:boolean){
     let style = ""
     if(dark == true){
-        style += "text-white "
+        style += "text-[#0F626F]"
     }else{
-        style += "text-[#0F626F] "
+        style += "text-white "
     }
+
     
     switch(variant){
         case "small":
