@@ -1,35 +1,25 @@
 import React from 'react';
-import { Text } from 'react-native';
-interface CustomTextProps{
-    variant:"small"|"medium"|"large"; //tamaño del texto
-    dark:boolean;// Color claro u oscuro
-    children: React.ReactNode;//Va dentro de la etiqueta
+import { Text, TextProps, StyleProp, TextStyle } from 'react-native';
+
+interface CustomTextProps extends TextProps {
+  variant?: 'large' | 'medium' | 'small';
+  dark?: boolean;
+  style?: StyleProp<TextStyle>;
 }
 
-const CustomText = ({variant, dark, children}:CustomTextProps) => {
+const CustomText: React.FC<CustomTextProps> = ({ variant = 'medium', dark = true, style, children, ...props }) => {
+  // Define estilos base según variant y dark
+  const baseStyle = {
+    fontSize: variant === 'large' ? 24 : variant === 'medium' ? 18 : 14,
+    color: dark ? '#000' : '#fff',
+    // más estilos base...
+  };
+
   return (
-     <Text className={styleSelector(variant,dark)}>
-        {children}
+    <Text style={[baseStyle, style]} {...props}>
+      {children}
     </Text>
- )
-}
+  );
+};
 
-function styleSelector(variant:any,dark:boolean){
-    let style = ""
-    if(dark == true){
-        style += "text-[#0F626F]"
-    }else{
-        style += "text-white "
-    }
-
-    
-    switch(variant){
-        case "small":
-            return style + "font-semibold text-sm" ;
-        case "medium":
-            return style + "font-semibold text-base" ;
-        case "large":
-            return style + " font-semibold text-xl" ;
-    }
-}
-export default CustomText
+export default CustomText;

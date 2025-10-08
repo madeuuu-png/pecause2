@@ -8,7 +8,7 @@ import {
   Platform,
   ImageBackground,
 } from 'react-native';
-import { Link } from 'expo-router';
+import { useRouter } from 'expo-router';
 import CustomText from '../components/CustomText';
 
 export default function App() {
@@ -16,7 +16,8 @@ export default function App() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [action, setAction] = useState<'register' | 'login' | null>(null);
-  const [alertShown, setAlertShown] = useState(false); // 👈 nuevo estado
+  const [alertShown, setAlertShown] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     if (action && !alertShown) {
@@ -26,6 +27,7 @@ export default function App() {
             alert('⚠️ Por favor completa todos los campos para registrarte.');
           } else {
             alert(`✅ Registrando...\nUsuario: ${username}\nEmail: ${email}`);
+            router.push('/HomeScreen');  // Navega a Home después de registro exitoso
           }
           break;
 
@@ -34,11 +36,11 @@ export default function App() {
             alert('⚠️ Por favor ingresa tu email y contraseña para iniciar sesión.');
           } else {
             alert(`🔓 Logeado como: ${email}`);
+            router.push('/HomeScreen');  // Navega a Home después de login exitoso
           }
           break;
       }
 
-      // 🔒 Evita repetir la alerta
       setAlertShown(true);
       setAction(null);
     }
@@ -53,20 +55,18 @@ export default function App() {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      {/* Imagen superior */}
       <ImageBackground
         source={require('../assets/images/Ferrari-2025.png')}
         style={styles.topHalf}
         resizeMode="cover"
       >
-        <View className="bg-black/50 w-full h-full flex justify-center items-center">
+        <View style={styles.overlay}>
           <CustomText variant="large" dark={false}>
             Welcome
           </CustomText>
         </View>
       </ImageBackground>
 
-      {/* Formulario */}
       <View style={styles.bottomHalf}>
         <CustomText variant="large" dark={true}>
           Create Account or Login
@@ -99,7 +99,7 @@ export default function App() {
 
         <View style={styles.buttonContainer}>
           <TouchableOpacity
-            className="bg-[#D50000] rounded-2xl px-6 py-3 active:opacity-80"
+            style={styles.registerButton}
             onPress={() => setAction('register')}
           >
             <CustomText variant="medium" dark={false}>
@@ -108,7 +108,7 @@ export default function App() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            className="bg-[#0F626F] rounded-2xl px-6 py-3 active:opacity-80"
+            style={styles.loginButton}
             onPress={() => setAction('login')}
           >
             <CustomText variant="medium" dark={false}>
@@ -116,26 +116,6 @@ export default function App() {
             </CustomText>
           </TouchableOpacity>
         </View>
-
-        {/* Aquí agrego el Link separado */}
-        <View style={{ marginTop: 20, alignItems: 'center' }}>
-  <Link
-    href="./HomeScreen"
-    style={{ color: '#0F626F', fontSize: 16, textDecorationLine: 'underline' }}
-  >
-    Ir a Home
-  </Link>
-</View>
-
-<View style={{ marginTop: 10, alignItems: 'center' }}>
-  <Link
-    href="./home/SettingsScreen"
-    style={{ color: '#D50000', fontSize: 16, textDecorationLine: 'underline' }}
-  >
-    Ir a Settings
-  </Link>
-</View>
-
       </View>
     </KeyboardAvoidingView>
   );
@@ -150,6 +130,12 @@ const styles = StyleSheet.create({
     flex: 1,
     width: '100%',
     height: '100%',
+  },
+  overlay: {
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   bottomHalf: {
     flex: 1,
@@ -183,5 +169,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     marginTop: 25,
+  },
+  registerButton: {
+    backgroundColor: '#D50000',
+    borderRadius: 24,
+    paddingVertical: 12,
+    paddingHorizontal: 30,
+    alignItems: 'center',
+  },
+  loginButton: {
+    backgroundColor: '#0F626F',
+    borderRadius: 24,
+    paddingVertical: 12,
+    paddingHorizontal: 30,
+    alignItems: 'center',
   },
 });

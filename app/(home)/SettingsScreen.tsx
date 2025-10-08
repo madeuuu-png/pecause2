@@ -1,16 +1,25 @@
-import { View, StyleSheet } from 'react-native';
-import { Link } from 'expo-router';
+import React from 'react';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { useRouter } from 'expo-router';
+import CustomText from '../../components/CustomText';
 
 const SettingsScreen = () => {
+  const router = useRouter();
+
   return (
     <View style={styles.container}>
-      <Link href="/HomeScreen" style={styles.link}>
-        Volver a Home
-      </Link>
+      <CustomText variant="large" dark={true} style={styles.title}>
+        Configuración
+      </CustomText>
 
-      <Link href="/" style={styles.link}>
-        Volver al Inicio
-      </Link>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.push('/')}
+      >
+        <CustomText variant="medium" dark={false}>
+          Volver al Inicio
+        </CustomText>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -21,13 +30,19 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFF8E7',
-    alignItems: 'center',
     justifyContent: 'center',
-    gap: 20,
+    alignItems: 'center',
+    padding: 25,
   },
-  link: {
-    fontSize: 18,
+  title: {
+    marginBottom: 40,
     color: '#D97706',
-    textDecorationLine: 'underline',
+    fontWeight: 'bold',
+  },
+  button: {
+    backgroundColor: '#D97706',
+    paddingVertical: 15,
+    paddingHorizontal: 40,
+    borderRadius: 25,
   },
 });
