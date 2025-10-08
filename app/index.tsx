@@ -8,6 +8,7 @@ import {
   Platform,
   ImageBackground,
 } from 'react-native';
+import { Link } from 'expo-router';
 import CustomText from '../components/CustomText';
 
 export default function App() {
@@ -114,6 +115,16 @@ export default function App() {
               Login
             </CustomText>
           </TouchableOpacity>
+        </View>
+
+        {/* Aquí agrego el Link separado */}
+        <View style={{ marginTop: 20, alignItems: 'center' }}>
+          <Link
+            href="./SettingsScreen"
+            style={{ color: '#0F626F', fontSize: 16, textDecorationLine: 'underline' }}
+          >
+            Ir a Settings
+          </Link>
         </View>
       </View>
     </KeyboardAvoidingView>
