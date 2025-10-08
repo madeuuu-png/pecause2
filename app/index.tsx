@@ -119,13 +119,23 @@ export default function App() {
 
         {/* Aquí agrego el Link separado */}
         <View style={{ marginTop: 20, alignItems: 'center' }}>
-          <Link
-            href="./SettingsScreen"
-            style={{ color: '#0F626F', fontSize: 16, textDecorationLine: 'underline' }}
-          >
-            Ir a Settings
-          </Link>
-        </View>
+  <Link
+    href="./HomeScreen"
+    style={{ color: '#0F626F', fontSize: 16, textDecorationLine: 'underline' }}
+  >
+    Ir a Home
+  </Link>
+</View>
+
+<View style={{ marginTop: 10, alignItems: 'center' }}>
+  <Link
+    href="./home/SettingsScreen"
+    style={{ color: '#D50000', fontSize: 16, textDecorationLine: 'underline' }}
+  >
+    Ir a Settings
+  </Link>
+</View>
+
       </View>
     </KeyboardAvoidingView>
   );
