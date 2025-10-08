@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   TextInput,
@@ -14,41 +14,74 @@ export default function App() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [action, setAction] = useState<'register' | 'login' | null>(null);
+  const [alertShown, setAlertShown] = useState(false); // 👈 nuevo estado
 
-  const onSignUp = () => {
-    alert(`Usuario: ${username}\nEmail: ${email}\nPassword: ${password}`);
-  };
+  useEffect(() => {
+    if (action && !alertShown) {
+      switch (action) {
+        case 'register':
+          if (!username || !email || !password) {
+            alert('⚠️ Por favor completa todos los campos para registrarte.');
+          } else {
+            alert(`✅ Registrando...\nUsuario: ${username}\nEmail: ${email}`);
+          }
+          break;
+
+        case 'login':
+          if (!email || !password) {
+            alert('⚠️ Por favor ingresa tu email y contraseña para iniciar sesión.');
+          } else {
+            alert(`🔓 Logeado como: ${email}`);
+          }
+          break;
+      }
+
+      // 🔒 Evita repetir la alerta
+      setAlertShown(true);
+      setAction(null);
+    }
+  }, [action]);
+
+  useEffect(() => {
+    setAlertShown(false);
+  }, [username, email, password]);
 
   return (
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      {/* Mitad superior - Imagen */}
+      {/* Imagen superior */}
       <ImageBackground
         source={require('../assets/images/Ferrari-2025.png')}
         style={styles.topHalf}
         resizeMode="cover"
       >
+        <View className="bg-black/50 w-full h-full flex justify-center items-center">
+          <CustomText variant="large" dark={false}>
+            Welcome
+          </CustomText>
+        </View>
       </ImageBackground>
 
-      {/* Mitad inferior - Formulario */}
+      {/* Formulario */}
       <View style={styles.bottomHalf}>
-        <CustomText variant="large" dark={false}>
-          Create Account
+        <CustomText variant="large" dark={true}>
+          Create Account or Login
         </CustomText>
 
         <TextInput
           style={styles.input}
-          placeholder="Username"
-          placeholderTextColor="#1A1A1A"
+          placeholder="Username (solo registro)"
+          placeholderTextColor="#808080"
           value={username}
           onChangeText={setUsername}
         />
         <TextInput
           style={styles.input}
           placeholder="Email"
-          placeholderTextColor="#1A1A1A"
+          placeholderTextColor="#808080"
           keyboardType="email-address"
           autoCapitalize="none"
           value={email}
@@ -57,17 +90,31 @@ export default function App() {
         <TextInput
           style={styles.input}
           placeholder="Password"
-          placeholderTextColor="#1A1A1A"
+          placeholderTextColor="#808080"
           secureTextEntry
           value={password}
           onChangeText={setPassword}
         />
 
-        <TouchableOpacity style={styles.button} onPress={onSignUp}>
-          <CustomText variant="medium" dark={true}>
-            Register
-          </CustomText>
-        </TouchableOpacity>
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity
+            className="bg-[#D50000] rounded-2xl px-6 py-3 active:opacity-80"
+            onPress={() => setAction('register')}
+          >
+            <CustomText variant="medium" dark={false}>
+              Register
+            </CustomText>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            className="bg-[#0F626F] rounded-2xl px-6 py-3 active:opacity-80"
+            onPress={() => setAction('login')}
+          >
+            <CustomText variant="medium" dark={false}>
+              Login
+            </CustomText>
+          </TouchableOpacity>
+        </View>
       </View>
     </KeyboardAvoidingView>
   );
@@ -76,41 +123,44 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    flexDirection: 'column', // cambia a columna para dividir en arriba/abajo
+    flexDirection: 'column',
   },
   topHalf: {
     flex: 1,
-    width: '100%',  // opcional, asegura que sea la mitad horizontal
-    height: '100%', // ocupa todo el alto
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: '100%',
+    height: '100%',
   },
   bottomHalf: {
-    flex: 1, // mitad inferior
-    backgroundColor: '#FAFAFA',
-    padding: 20,
-    justifyContent: 'flex-start',
+    flex: 1,
+    backgroundColor: '#F9FAFB',
+    padding: 25,
+    justifyContent: 'center',
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    elevation: 6,
   },
   input: {
-    height: 48,
+    height: 50,
     borderColor: '#D50000',
-    borderWidth: 2,
-    borderRadius: 8,
+    borderWidth: 1.5,
+    borderRadius: 12,
     paddingHorizontal: 15,
-    marginVertical: 10,
+    marginVertical: 8,
     fontSize: 16,
     color: '#1A1A1A',
-  },
-  button: {
-    backgroundColor: '#D50000',
-    paddingVertical: 14,
-    borderRadius: 8,
-    marginTop: 20,
-    alignItems: 'center',
+    backgroundColor: '#FFF',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginTop: 25,
   },
 });
